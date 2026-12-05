@@ -66,51 +66,52 @@ export function EmployeeList({ onEdit, onAdd }: EmployeeListProps) {
         </Button>
       </div>
 
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHeaderCell>Employee ID</TableHeaderCell>
-            <TableHeaderCell>Name</TableHeaderCell>
-            <TableHeaderCell>Email</TableHeaderCell>
-            <TableHeaderCell>Job Title</TableHeaderCell>
-            <TableHeaderCell>Department</TableHeaderCell>
-            <TableHeaderCell>Country</TableHeaderCell>
-            <TableHeaderCell>Salary</TableHeaderCell>
-            <TableHeaderCell>Actions</TableHeaderCell>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {employees.map((emp) => (
-            <TableRow key={emp.id}>
-              <TableCell>{emp.emp_id}</TableCell>
-              <TableCell>{emp.full_name}</TableCell>
-              <TableCell>{emp.email}</TableCell>
-              <TableCell>{emp.job_title}</TableCell>
-              <TableCell>{emp.department}</TableCell>
-              <TableCell>{emp.country}</TableCell>
-              <TableCell>${emp.salary.toLocaleString()}</TableCell>
-              <TableCell>
-                <Button
-                  size="small"
-                  icon={<Edit20Regular />}
-                  onClick={() => onEdit(emp)}
-                  style={{ marginRight: '8px' }}
-                >
-                  Edit
-                </Button>
-                <Button
-                  size="small"
-                  appearance="subtle"
-                  icon={<Delete20Regular />}
-                  onClick={() => handleDelete(emp.id)}
-                >
-                  Delete
-                </Button>
-              </TableCell>
+      <div style={{ overflowX: 'auto' }}>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHeaderCell style={{ minWidth: '100px' }}>Employee ID</TableHeaderCell>
+              <TableHeaderCell style={{ minWidth: '150px' }}>Name</TableHeaderCell>
+              <TableHeaderCell style={{ minWidth: '200px' }}>Email</TableHeaderCell>
+              <TableHeaderCell style={{ minWidth: '180px' }}>Job Title</TableHeaderCell>
+              <TableHeaderCell style={{ minWidth: '120px' }}>Department</TableHeaderCell>
+              <TableHeaderCell style={{ minWidth: '100px' }}>Country</TableHeaderCell>
+              <TableHeaderCell style={{ minWidth: '100px' }}>Salary</TableHeaderCell>
+              <TableHeaderCell style={{ minWidth: '140px' }}>Actions</TableHeaderCell>
             </TableRow>
-          ))}
-        </TableBody>
-      </Table>
+          </TableHeader>
+          <TableBody>
+            {employees.map((emp) => (
+              <TableRow key={emp.id}>
+                <TableCell>{emp.emp_id}</TableCell>
+                <TableCell>{emp.full_name}</TableCell>
+                <TableCell style={{ wordBreak: 'break-word' }}>{emp.email}</TableCell>
+                <TableCell>{emp.job_title}</TableCell>
+                <TableCell>{emp.department}</TableCell>
+                <TableCell>{emp.country}</TableCell>
+                <TableCell>${emp.salary.toLocaleString()}</TableCell>
+                <TableCell>
+                  <div style={{ display: 'flex', gap: '8px', flexWrap: 'nowrap' }}>
+                    <Button
+                      size="small"
+                      icon={<Edit20Regular />}
+                      onClick={() => onEdit(emp)}
+                    >
+                      Edit
+                    </Button>
+                    <Button
+                      size="small"
+                      appearance="subtle"
+                      icon={<Delete20Regular />}
+                      onClick={() => handleDelete(emp.id)}
+                    />
+                  </div>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
     </div>
   );
 }

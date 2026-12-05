@@ -49,15 +49,15 @@ export function SalaryInsights() {
         </Card>
         <Card>
           <Title3>Min Salary</Title3>
-          <Text size={500} weight="semibold">${insights.min_salary.toLocaleString()}</Text>
+          <Text size={500} weight="semibold">₹{insights.min_salary.toLocaleString()}</Text>
         </Card>
         <Card>
           <Title3>Max Salary</Title3>
-          <Text size={500} weight="semibold">${insights.max_salary.toLocaleString()}</Text>
+          <Text size={500} weight="semibold">₹{insights.max_salary.toLocaleString()}</Text>
         </Card>
         <Card>
           <Title3>Avg Salary</Title3>
-          <Text size={500} weight="semibold">${insights.avg_salary.toLocaleString()}</Text>
+          <Text size={500} weight="semibold">₹{insights.avg_salary.toLocaleString()}</Text>
         </Card>
       </div>
 
@@ -77,7 +77,7 @@ export function SalaryInsights() {
               <TableRow key={idx}>
                 <TableCell>{item.country}</TableCell>
                 <TableCell>{item.count}</TableCell>
-                <TableCell>${item.avg_salary.toLocaleString()}</TableCell>
+                <TableCell>₹{item.avg_salary.toLocaleString()}</TableCell>
               </TableRow>
             ))}
           </TableBody>
@@ -100,7 +100,7 @@ export function SalaryInsights() {
               <TableRow key={idx}>
                 <TableCell>{item.department}</TableCell>
                 <TableCell>{item.count}</TableCell>
-                <TableCell>${item.avg_salary.toLocaleString()}</TableCell>
+                <TableCell>₹{item.avg_salary.toLocaleString()}</TableCell>
               </TableRow>
             ))}
           </TableBody>
@@ -123,7 +123,7 @@ export function SalaryInsights() {
               <TableRow key={idx}>
                 <TableCell>{item.job_title}</TableCell>
                 <TableCell>{item.count}</TableCell>
-                <TableCell>${item.avg_salary.toLocaleString()}</TableCell>
+                <TableCell>₹{item.avg_salary.toLocaleString()}</TableCell>
               </TableRow>
             ))}
           </TableBody>
