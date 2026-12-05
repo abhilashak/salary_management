@@ -18,9 +18,10 @@ export interface SalaryInsights {
   min_salary: number;
   max_salary: number;
   avg_salary: number;
-  by_country: Array<{ country: string; count: number; avg_salary: number }>;
-  by_job_title: Array<{ job_title: string; count: number; avg_salary: number }>;
-  by_department: Array<{ department: string; count: number; avg_salary: number }>;
+  by_country: Array<{ country: string; count: number; min_salary: number; max_salary: number; avg_salary: number }>;
+  by_job_title: Array<{ job_title: string; count: number; min_salary: number; max_salary: number; avg_salary: number }>;
+  by_department: Array<{ department: string; count: number; min_salary: number; max_salary: number; avg_salary: number }>;
+  by_country_and_job_title: Array<{ country: string; job_title: string; count: number; avg_salary: number }>;
 }
 
 export interface InsightsFilters {

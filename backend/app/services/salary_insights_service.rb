@@ -13,7 +13,8 @@ class SalaryInsightsService
       avg_salary: @employees.average(:salary).to_f.round(2),
       by_country: group_by_field(@employees, :country),
       by_job_title: group_by_field(@employees, :job_title),
-      by_department: group_by_field(@employees, :department)
+      by_department: group_by_field(@employees, :department),
+      by_country_and_job_title: group_by_country_and_job_title(@employees)
     }
   end
 
@@ -38,6 +39,23 @@ class SalaryInsightsService
     end
   end
 
+  def group_by_country_and_job_title(employees)
+    employees.group(:country, :job_title)
+             .select("country,
+                      job_title,
+                      COUNT(*) as employee_count,
+                      AVG(salary) as avg_salary")
+             .order("country ASC, avg_salary DESC")
+             .map do |record|
+      {
+        "country" => record.country,
+        "job_title" => record.job_title,
+        "count" => record.employee_count,
+        "avg_salary" => record.avg_salary.to_f.round(2)
+      }
+    end
+  end
+
   def empty_insights
     {
       count: 0,
@@ -46,7 +64,8 @@ class SalaryInsightsService
       avg_salary: 0,
       by_country: [],
       by_job_title: [],
-      by_department: []
+      by_department: [],
+      by_country_and_job_title: []
     }
   end
 end

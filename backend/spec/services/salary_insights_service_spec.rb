@@ -14,6 +14,7 @@ RSpec.describe SalaryInsightsService do
         expect(result[:by_country]).to eq([])
         expect(result[:by_job_title]).to eq([])
         expect(result[:by_department]).to eq([])
+        expect(result[:by_country_and_job_title]).to eq([])
       end
     end
 
@@ -61,6 +62,19 @@ RSpec.describe SalaryInsightsService do
         by_department = result[:by_department]
         expect(by_department).to be_an(Array)
         expect(by_department.length).to eq(2)
+      end
+
+      it 'groups by country and job title correctly' do
+        service = SalaryInsightsService.new(Employee.all)
+        result = service.call
+
+        by_country_and_job = result[:by_country_and_job_title]
+        expect(by_country_and_job).to be_an(Array)
+        expect(by_country_and_job.length).to eq(2) # USA-Engineer and India-Manager
+
+        usa_engineer = by_country_and_job.find { |item| item['country'] == 'USA' && item['job_title'] == 'Engineer' }
+        expect(usa_engineer['count']).to eq(2)
+        expect(usa_engineer['avg_salary']).to eq(60000.0)
       end
     end
 
