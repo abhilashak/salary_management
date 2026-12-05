@@ -22,7 +22,7 @@ class SalaryInsightsService
   def group_by_field(employees, field)
     employees.group(field)
              .select("#{field},
-                      COUNT(*) as count,
+                      COUNT(*) as employee_count,
                       MIN(salary) as min_salary,
                       MAX(salary) as max_salary,
                       AVG(salary) as avg_salary")
@@ -30,10 +30,10 @@ class SalaryInsightsService
              .map do |record|
       {
         field.to_s => record[field],
-        count: record.count,
-        min_salary: record.min_salary.to_f,
-        max_salary: record.max_salary.to_f,
-        avg_salary: record.avg_salary.to_f.round(2)
+        "count" => record.employee_count,
+        "min_salary" => record.min_salary.to_f,
+        "max_salary" => record.max_salary.to_f,
+        "avg_salary" => record.avg_salary.to_f.round(2)
       }
     end
   end
