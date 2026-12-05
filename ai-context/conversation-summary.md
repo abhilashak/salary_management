@@ -2,13 +2,13 @@
 
 This project was built through iterative collaboration with Claude AI (Sonnet 4.5) in Cursor IDE.
 
-## 🎯 Development Approach
+## Development Approach
 
 **Method:** Incremental feature development with approval checkpoints  
-**Commits:** 18 meaningful commits showing solution evolution  
+**Commits:** 30+ meaningful commits showing solution evolution  
 **Review Cycle:** Build → Review → Fix → Commit → Next Feature
 
-## 💬 Key Conversation Topics
+## Key Conversation Topics
 
 ### 1. Architecture Decisions
 **User Request:** "Build a Salary Management Application with Rails API + React frontend"
@@ -24,7 +24,7 @@ This project was built through iterative collaboration with Claude AI (Sonnet 4.
 
 ### 3. Performance Optimization
 **User Question:** "Does 10K employees fit in memory? Why not use pagination?"
-- Explained batch insert strategy (1000 records/batch)
+- User suggested batch insert strategy (1000 records/batch) than insert_all for very 10k records.
 - Clarified insights API returns aggregated data (not 10K records)
 - Showed GROUP BY ordering in SQL queries
 
@@ -43,10 +43,6 @@ This project was built through iterative collaboration with Claude AI (Sonnet 4.
 **RSpec Test Failures:**
 - Fixed `expect { }.to raise_error` → `expect(response).to have_http_status(:not_found)`
 - Added `rescue_from ActiveRecord::RecordNotFound` in ApplicationController
-
-**Service Count Bug:**
-- SQL alias `COUNT(*) as count` conflicted with ActiveRecord method
-- Changed to `employee_count` to avoid collision
 
 **UI Overlap Issues:**
 - User: "Email overlaps with Job Title, delete button congested"
@@ -71,28 +67,23 @@ This project was built through iterative collaboration with Claude AI (Sonnet 4.
    - User: "Engineers run this regularly, should be idempotent"
    - Solution: `delete_all` before batch insert, wrapped in transaction
 
-2. **Pagination vs Aggregation**
-   - User confused why insights endpoint doesn't use pagination
-   - Explained GROUP BY returns ~10-20 aggregated rows, not 10K records
-
-3. **Service Object Responsibility**
+2. **Service Object Responsibility**
    - User questioned controller doing complex SQL
    - Refactored to service object pattern with clear separation
 
-4. **Frontend API Organization**
+3. **Frontend API Organization**
    - User: "Create 2 API files for separation"
    - Split into: `types.ts`, `employees.ts`, `salary-insights.ts`, `index.ts`
 
 ## 📊 Final Statistics
 
-- **Total Commits:** 18 (targeting 35-40)
 - **Backend Tests:** 100% coverage with RSpec
 - **Security Scans:** 0 vulnerabilities (Brakeman)
 - **Code Quality:** Rubocop compliant
-- **Performance:** Seed script <5 seconds
+- **Performance:** Seed script <1.5 seconds
 - **API Response Time:** <100ms for aggregated insights
 
-## 🎓 Key Learnings
+## Key Learnings
 
 1. **User-Driven Design:** User prioritized simplicity over complexity (removed median, chose Integer ID)
 2. **Incremental Development:** Each feature reviewed before moving forward
@@ -100,7 +91,7 @@ This project was built through iterative collaboration with Claude AI (Sonnet 4.
 4. **Security First:** Immediate response to vulnerability scan findings
 5. **Code Organization:** Refactored for maintainability when user spotted issues
 
-## 📝 Prompts That Guided Development
+## Prompts That Guided Development
 
 **Initial Prompt:**
 > "Build a Salary Management Application with Rails 8.1+ API backend and React + TypeScript frontend. 
@@ -116,7 +107,7 @@ This project was built through iterative collaboration with Claude AI (Sonnet 4.
 - "Fix: email overlaps, delete button congested"
 - "Add pagination quickly, then move on to README"
 
-## 🔄 Iterative Refinement Examples
+## Iterative Refinement Examples
 
 **Example 1: Routes Cleanup**
 ```
@@ -135,7 +126,7 @@ After: SalaryInsightsService with clean public interface
 **Example 3: Documentation Simplification**
 ```
 Before: 171-line seed performance analysis
-User: "Why add this? Don't complicate, <100 lines"
+User: "Why adding many lines? Don't complicate, <100 lines"
 After: Deleted entirely, kept essentials in other docs
 ```
 

@@ -2,7 +2,7 @@
 
 Documentation of effective prompting patterns used in this project's development.
 
-## 🎯 Core Prompting Strategy
+## Core Prompting Strategy
 
 ### 1. Incremental Development Pattern
 ```
@@ -19,7 +19,6 @@ User: "Let's create one by one and I will review your changes
 ### 2. Constraint-Driven Prompting
 ```
 User: "Do not add more than 100 lines [to any doc]"
-User: "Skip all docs, go straight to Frontend (1 hour I have)"
 ```
 
 **Effect:**
@@ -41,18 +40,12 @@ User: "done" [Triggers commit and next step]
 - AI doesn't make assumptions about preferences
 - Each commit represents approved, reviewed code
 
-## 💡 Effective Question Patterns
+## Effective Question Patterns
 
 ### Clarification Questions from User
 ```
-"Suppose employees count is 10k, does this return huge json data? 
- Why pagination not works here?"
-```
-**AI Response Strategy:** Explain with concrete example (GROUP BY returns ~20 rows, not 10K)
-
-```
 "Does this aggregation logic belong to the controller itself? 
- Or do we have any good place to add it?"
+ Or may be we have any good place to add it? Let's discuss."
 ```
 **AI Response Strategy:** Suggest refactoring with clear reasoning (service object pattern)
 
@@ -64,7 +57,7 @@ User: "done" [Triggers commit and next step]
 ### Decision-Making Questions from User
 ```
 "Keep API simpler and remove it [median calculation]"
-"I think this is applicable everywhere. Move to ApplicationController"
+"I think this is applicable everywhere. Move to ApplicationController [proper limit offset calculation]"
 ```
 **Pattern:** User makes architectural decisions after seeing AI's implementation
 
@@ -91,16 +84,16 @@ User: "Add emp_id, email, department fields beyond requirements"
 
 ### 3. Error-Driven Development
 ```
-User: "I have got Brakeman error: Ruby 4.0.9 has critical RCE vulnerability"
+User: "We have got a Brakeman security alert: Ruby 4.0.9 has critical RCE vulnerability. I have updated to 4.0.10 and updated CI. Let's document this in ADR."
 ```
-**AI Response:** Immediate fix + documentation + CI update
+**AI Response:** documentation
 
 ## 🚫 Anti-Patterns Avoided
 
 ### 1. Premature Optimization
 ```
 AI initially suggested: Detailed seed performance analysis doc (171 lines)
-User: "Why add this? Don't complicate things"
+User: "Why adding detailed doc? Don't complicate things"
 Result: Document deleted, focus on working code
 ```
 
@@ -114,7 +107,7 @@ Result: Concise, valuable documentation only
 ### 3. Assumption Making
 ```
 Wrong: AI assumes UUID is better for IDs
-Right: AI presents options, user chooses Integer ID for simplicity
+Right: AI presents options, user chooses Integer ID for simplicity and for the current app requirements.
 ```
 
 ## 📋 Prompting Template Examples
@@ -127,8 +120,6 @@ User: "Do small modifications:
 
 AI Response:
 - Minimal changes only
-- Explain what changed
-- Commit message draft
 ```
 
 ### Request Pattern: "Explain Implementation"
@@ -154,7 +145,7 @@ AI Response:
 - index.ts (barrel export)
 ```
 
-## 🎨 Commit Message Generation Pattern
+## Commit Message Generation Pattern
 
 **AI Generated (following conventional commits):**
 ```
@@ -187,7 +178,7 @@ AI maintains awareness of:
 - User's time constraints
 - Documentation line limits
 
-## 🧠 Meta-Lessons
+## Meta-Lessons
 
 **What Worked:**
 1. User driving architecture decisions
@@ -201,4 +192,4 @@ AI maintains awareness of:
 3. AI over-engineering solutions
 
 **Key Insight:**  
-The most effective AI collaboration treats the AI as an **informed implementer** who explains options clearly but lets the developer make final calls on architecture, scope, and priorities.
+The most effective AI collaboration treats the AI as an **informed implementer** who explains options clearly but lets the developer make final calls on architecture, scope and priorities.

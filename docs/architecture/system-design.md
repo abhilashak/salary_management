@@ -263,8 +263,8 @@ flowchart TD
 ```mermaid
 flowchart LR
     Approach1[Naive Loop<br/>Employee.create<br/>~30s for 10K<br/>Not idempotent]
-    Approach2[Bulk Insert<br/>Employee.insert_all<br/>~5s for 10K<br/>Not idempotent]
-    Approach3[Delete All + Bulk Insert<br/>with Transaction<br/>~2-5s for 10K<br/>✅ Idempotent]
+    Approach2[Bulk Insert<br/>Employee.insert_all<br/>~1s for 10K<br/>Not idempotent]
+    Approach3[Delete All + Bulk Insert<br/>with Transaction<br/>~1s for 10K<br/>✅ Idempotent]
     
     Approach1 -->|Optimize| Approach2
     Approach2 -->|Make Idempotent| Approach3
