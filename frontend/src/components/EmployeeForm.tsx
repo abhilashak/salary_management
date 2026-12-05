@@ -5,6 +5,8 @@ import {
   Label,
   Title2,
   Spinner,
+  MessageBar,
+  MessageBarBody,
 } from '@fluentui/react-components';
 import type { Employee } from '../services';
 import { employeeAPI } from '../services';
@@ -17,6 +19,7 @@ interface EmployeeFormProps {
 
 export function EmployeeForm({ employee, onSave, onCancel }: EmployeeFormProps) {
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     emp_id: '',
     email: '',
@@ -29,6 +32,7 @@ export function EmployeeForm({ employee, onSave, onCancel }: EmployeeFormProps) 
   });
 
   useEffect(() => {
+    setError(null); // Clear errors when switching between add/edit
     if (employee) {
       setFormData({
         emp_id: employee.emp_id,
@@ -46,6 +50,7 @@ export function EmployeeForm({ employee, onSave, onCancel }: EmployeeFormProps) 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setError(null); // Clear previous errors
 
     try {
       const data = {
@@ -61,7 +66,8 @@ export function EmployeeForm({ employee, onSave, onCancel }: EmployeeFormProps) 
 
       onSave();
     } catch (err) {
-      alert('Failed to save employee');
+      const errorMessage = err instanceof Error ? err.message : 'Failed to save employee';
+      setError(errorMessage);
       console.error(err);
     } finally {
       setLoading(false);
@@ -73,6 +79,12 @@ export function EmployeeForm({ employee, onSave, onCancel }: EmployeeFormProps) 
   return (
     <div>
       <Title2>{employee ? 'Edit Employee' : 'Add New Employee'}</Title2>
+      
+      {error && (
+        <MessageBar intent="error" style={{ marginTop: '16px', marginBottom: '16px' }}>
+          <MessageBarBody>{error}</MessageBarBody>
+        </MessageBar>
+      )}
       
       <form onSubmit={handleSubmit} style={{ marginTop: '20px' }}>
         <div style={{ display: 'grid', gap: '16px', maxWidth: '500px' }}>
