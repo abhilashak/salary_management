@@ -89,4 +89,156 @@ RSpec.describe "Api::V1::Employees", type: :request do
       end
     end
   end
+
+  describe "POST /api/v1/employees" do
+    let(:valid_attributes) do
+      {
+        employee: {
+          emp_id: "EMP001234",
+          email: "john.doe@company.com",
+          first_name: "John",
+          last_name: "Doe",
+          job_title: "Software Engineer",
+          department: "Engineering",
+          country: "USA",
+          salary: 85000.00
+        }
+      }
+    end
+
+    let(:invalid_attributes) do
+      {
+        employee: {
+          emp_id: "",
+          email: "invalid_email",
+          first_name: "",
+          salary: -1000
+        }
+      }
+    end
+
+    context "with valid parameters" do
+      it "creates a new employee" do
+        expect {
+          post "/api/v1/employees", params: valid_attributes, as: :json
+        }.to change(Employee, :count).by(1)
+      end
+
+      it "returns 201 created status" do
+        post "/api/v1/employees", params: valid_attributes, as: :json
+        expect(response).to have_http_status(:created)
+      end
+
+      it "returns the created employee" do
+        post "/api/v1/employees", params: valid_attributes, as: :json
+        json = JSON.parse(response.body)
+        expect(json["email"]).to eq("john.doe@company.com")
+        expect(json["first_name"]).to eq("John")
+        expect(json["salary"]).to eq("85000.0")
+      end
+    end
+
+    context "with invalid parameters" do
+      it "does not create a new employee" do
+        expect {
+          post "/api/v1/employees", params: invalid_attributes, as: :json
+        }.not_to change(Employee, :count)
+      end
+
+      it "returns 422 unprocessable entity status" do
+        post "/api/v1/employees", params: invalid_attributes, as: :json
+        expect(response).to have_http_status(:unprocessable_entity)
+      end
+
+      it "returns validation errors" do
+        post "/api/v1/employees", params: invalid_attributes, as: :json
+        json = JSON.parse(response.body)
+        expect(json).to have_key("errors")
+        expect(json["errors"]).to be_an(Array)
+      end
+    end
+  end
+
+  describe "PATCH /api/v1/employees/:id" do
+    let(:employee) { create(:employee, first_name: "John", salary: 50000) }
+
+    let(:valid_update_attributes) do
+      {
+        employee: {
+          first_name: "Jane",
+          salary: 75000
+        }
+      }
+    end
+
+    let(:invalid_update_attributes) do
+      {
+        employee: {
+          email: "invalid_email",
+          salary: -5000
+        }
+      }
+    end
+
+    context "with valid parameters" do
+      it "updates the employee" do
+        patch "/api/v1/employees/#{employee.id}", params: valid_update_attributes, as: :json
+        employee.reload
+        expect(employee.first_name).to eq("Jane")
+        expect(employee.salary).to eq(75000)
+      end
+
+      it "returns 200 ok status" do
+        patch "/api/v1/employees/#{employee.id}", params: valid_update_attributes, as: :json
+        expect(response).to have_http_status(:ok)
+      end
+
+      it "returns the updated employee" do
+        patch "/api/v1/employees/#{employee.id}", params: valid_update_attributes, as: :json
+        json = JSON.parse(response.body)
+        expect(json["first_name"]).to eq("Jane")
+        expect(json["salary"]).to eq("75000.0")
+      end
+    end
+
+    context "with invalid parameters" do
+      it "does not update the employee" do
+        original_email = employee.email
+        patch "/api/v1/employees/#{employee.id}", params: invalid_update_attributes, as: :json
+        employee.reload
+        expect(employee.email).to eq(original_email)
+      end
+
+      it "returns 422 unprocessable entity status" do
+        patch "/api/v1/employees/#{employee.id}", params: invalid_update_attributes, as: :json
+        expect(response).to have_http_status(:unprocessable_entity)
+      end
+
+      it "returns validation errors" do
+        patch "/api/v1/employees/#{employee.id}", params: invalid_update_attributes, as: :json
+        json = JSON.parse(response.body)
+        expect(json).to have_key("errors")
+      end
+    end
+  end
+
+  describe "DELETE /api/v1/employees/:id" do
+    let!(:employee) { create(:employee) }
+
+    it "deletes the employee" do
+      expect {
+        delete "/api/v1/employees/#{employee.id}"
+      }.to change(Employee, :count).by(-1)
+    end
+
+    it "returns 204 no content status" do
+      delete "/api/v1/employees/#{employee.id}"
+      expect(response).to have_http_status(:no_content)
+    end
+
+    it "returns empty body" do
+      delete "/api/v1/employees/#{employee.id}"
+      expect(response.body).to be_empty
+    end
+  end
 end

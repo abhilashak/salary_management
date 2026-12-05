@@ -8,7 +8,7 @@ Rails.application.routes.draw do
   # API routes
   namespace :api do
     namespace :v1 do
-      resources :employees, only: [ :index, :show ]
+      resources :employees, only: [ :index, :show, :create, :update, :destroy ]
     end
   end
 
