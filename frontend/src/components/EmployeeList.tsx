@@ -99,7 +99,7 @@ export function EmployeeList({ onEdit, onAdd }: EmployeeListProps) {
                 <TableCell>{emp.job_title}</TableCell>
                 <TableCell>{emp.department}</TableCell>
                 <TableCell>{emp.country}</TableCell>
-                <TableCell>${emp.salary.toLocaleString()}</TableCell>
+                <TableCell>₹{emp.salary.toLocaleString()}</TableCell>
                 <TableCell>
                   <div style={{ display: 'flex', gap: '8px', flexWrap: 'nowrap' }}>
                     <Button
