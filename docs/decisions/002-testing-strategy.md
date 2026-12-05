@@ -67,6 +67,9 @@ GitHub Actions runs on every push:
 - Rubocop (style)
 - Brakeman (security)
 
+### Security Scanning with Brakeman
+Brakeman caught a critical vulnerability during development: **Ruby 4.0.9 CVE-2026-132825** (remote code execution). Upgraded to Ruby 4.0.10 to address the security issue. This demonstrates the value of automated security scanning in the CI pipeline catching vulnerabilities before production deployment.
+
 ## Consequences
 
 ### Positive

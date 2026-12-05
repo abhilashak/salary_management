@@ -28,7 +28,7 @@ concurrency:
 # a group of steps to execute
 jobs:
   rspec:
-    name: RSpec - Ruby 4.0.9 / PostgreSQL 18
+    name: RSpec - Ruby 4.0.10 / PostgreSQL 18
     runs-on: ubuntu-latest
 
     # PostgreSQL runs as a service container
@@ -72,7 +72,7 @@ jobs:
       - name: setup Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "4.0.9"
+          ruby-version: "4.0.10"
           bundler-cache: true
           working-directory: backend
 
