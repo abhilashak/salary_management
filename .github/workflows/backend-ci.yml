@@ -1,0 +1,91 @@
+name: Backend CI
+
+# when should github execute the workflow?
+on:
+  push:
+    paths:
+      - "backend/**"
+      - ".github/workflows/backend-ci.yml"
+
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "backend/**"
+      - ".github/workflows/backend-ci.yml"
+
+  workflow_dispatch:
+
+# minimum permissions required for this workflow
+permissions:
+  contents: read
+
+# Cancel older runs when new commits arrive on the same branch.
+concurrency:
+  group: backend-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# a group of steps to execute
+jobs:
+  rspec:
+    name: RSpec - Ruby 4.0.9 / PostgreSQL 18
+    runs-on: ubuntu-latest
+
+    # PostgreSQL runs as a service container
+    services:
+      postgres:
+        image: postgres:18
+
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: salary_management_test
+
+        ports:
+          - 5432:5432
+
+        options: >-
+          --health-cmd "pg_isready -U postgres -d salary_management_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    # environment variable available to all job steps
+    env:
+      RAILS_ENV: test
+      PGHOST: 127.0.0.1
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: postgres
+
+    # commands run from backend directory
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      # step 1: download the repository code
+      - name: checkout repository
+        uses: actions/checkout@v6
+
+      # step 2: install ruby and dependencies
+      - name: setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "4.0.9"
+          bundler-cache: true
+          working-directory: backend
+
+      # step 3: create and migrate the test database
+      - name: prepare test database
+        run: bin/rails db:prepare
+
+      # step 4: execute rspec suite
+      - name: run RSpec
+        run: bundle exec rspec spec/
+
+      - name: Run Rubocop
+        run: bundle exec rubocop
+
+      - name: Run Brakeman security scan
+        run: bundle exec brakeman --no-pager
