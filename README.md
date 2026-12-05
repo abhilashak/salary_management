@@ -2,7 +2,7 @@
 
 Full-stack employee salary management system with CRUD operations and HR insights dashboard.
 
-## 🎯 Features
+## Features
 
 - **Employee Management**: Create, Read, Update, Delete 10,000 employee records
 - **Salary Insights**: Real-time analytics by country, department, and job title
@@ -16,7 +16,7 @@ Full-stack employee salary management system with CRUD operations and HR insight
 **Frontend:** React 19+, TypeScript, Vite, Fluent UI v9  
 **CI/CD:** GitHub Actions (RSpec, Rubocop, Brakeman, Oxlint)
 
-## 📦 Setup
+## Setup
 
 ### Prerequisites
 - Ruby 4.0.10+
@@ -34,7 +34,7 @@ bundle install
 # Setup database
 rails db:create db:migrate
 
-# Seed 10,000 employees (~5 seconds)
+# Seed 10,000 employees (~1.1 seconds)
 rails db:seed
 
 # Run tests (100% coverage)
@@ -55,9 +55,6 @@ npm install
 # Start dev server (port 5173)
 npm run dev
 
-# Type check
-npm run type-check
-
 # Lint
 npm run lint
 
@@ -65,7 +62,7 @@ npm run lint
 npm run build
 ```
 
-## 🚀 Usage
+## Usage
 
 1. Start backend: `cd backend && rails server`
 2. Start frontend: `cd frontend && npm run dev`
@@ -74,7 +71,7 @@ npm run build
 **Employee List** tab: Browse, add, edit, delete employees  
 **Salary Insights** tab: View salary analytics by country/department/job title
 
-## 🔌 API Endpoints
+## API Endpoints
 
 ### Employees
 - `GET /api/v1/employees?limit=25&offset=0` - List employees (paginated)
@@ -88,7 +85,7 @@ npm run build
 
 Returns: `{ statistics: {...}, by_country: [...], by_department: [...], by_job_title: [...] }`
 
-## 📊 Database Schema
+## Database Schema
 
 **employees** table:
 - `emp_id` (string, unique, indexed)
@@ -101,7 +98,7 @@ Returns: `{ statistics: {...}, by_country: [...], by_department: [...], by_job_t
 
 **Composite indexes** for GROUP BY queries: `[country, salary]`, `[job_title, salary]`
 
-## 🧪 Testing
+## Testing
 
 **Backend:** RSpec request specs + model specs (100% coverage)  
 **Security:** Brakeman static analysis (0 vulnerabilities)  
@@ -131,7 +128,7 @@ Run all checks: `cd backend && bundle exec rspec && bundle exec rubocop && bundl
 
 ## 📝 Development Notes
 
-- **Seed Performance**: Uses batch inserts (1000 records/batch) for <5s runtime
+- **Seed Performance**: Uses batch inserts (1000 records/batch) for <1.5s runtime
 - **Idempotency**: `rails db:seed` can be run multiple times safely
 - **Pagination**: Backend default 25 records, max 100 per request
 - **Insights Performance**: Composite indexes optimize GROUP BY aggregations
