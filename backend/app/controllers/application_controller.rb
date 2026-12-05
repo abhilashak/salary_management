@@ -1,4 +1,8 @@
 class ApplicationController < ActionController::API
+  rate_limit to: 50,
+             within: 1.minute,
+             with: -> { head :too_many_requests }
+
   DEFAULT_LIMIT = 25
   MAX_LIMIT = 100
 
