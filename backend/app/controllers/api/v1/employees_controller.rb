@@ -1,7 +1,4 @@
 class Api::V1::EmployeesController < ApplicationController
-  DEFAULT_LIMIT = 25
-  MAX_LIMIT = 100
-
   # GET /api/v1/employees
   def index
     @employees = Employee.order(created_at: :desc)
@@ -60,19 +57,5 @@ class Api::V1::EmployeesController < ApplicationController
       :country,
       :salary
     )
-  end
-
-  def limit
-    value = params[:limit].to_i
-
-    return DEFAULT_LIMIT if value <= 0
-
-    [ value, MAX_LIMIT ].min
-  end
-
-  def offset
-    value = params[:offset].to_i
-
-    [ value, 0 ].max
   end
 end
