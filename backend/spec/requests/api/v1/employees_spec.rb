@@ -84,9 +84,8 @@ RSpec.describe "Api::V1::Employees", type: :request do
 
     context "when employee does not exist" do
       it "returns 404" do
-        expect {
-          get "/api/v1/employees/99999"
-        }.to raise_error(ActiveRecord::RecordNotFound)
+        get "/api/v1/employees/99999"
+        expect(response).to have_http_status(:not_found)
       end
     end
   end
