@@ -23,8 +23,8 @@ class CreateEmployees < ActiveRecord::Migration[8.1]
     add_index :employees, :department
 
     # Composite indexes for GROUP BY queries (salary insights)
-    add_index :employees, [:country, :job_title]
-    add_index :employees, [:country, :department]
+    add_index :employees, [ :country, :job_title ]
+    add_index :employees, [ :country, :department ]
 
     # Check constraint for positive salary
     add_check_constraint :employees, "salary > 0", name: "salary_positive"
