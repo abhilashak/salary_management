@@ -23,12 +23,17 @@ export function EmployeeList({ onEdit, onAdd }: EmployeeListProps) {
   const [employees, setEmployees] = useState<Employee[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
+  const [hasMore, setHasMore] = useState(true);
+  const pageSize = 25;
 
-  const loadEmployees = async () => {
+  const loadEmployees = async (pageNum: number) => {
     try {
       setLoading(true);
-      const data = await employeeAPI.getAll(50, 0);
+      const offset = (pageNum - 1) * pageSize;
+      const data = await employeeAPI.getAll(pageSize, offset);
       setEmployees(data);
+      setHasMore(data.length === pageSize);
       setError(null);
     } catch (err) {
       setError('Failed to load employees');
@@ -43,15 +48,20 @@ export function EmployeeList({ onEdit, onAdd }: EmployeeListProps) {
     
     try {
       await employeeAPI.delete(id);
-      await loadEmployees();
+      await loadEmployees(page);
     } catch (err) {
       alert('Failed to delete employee');
       console.error(err);
     }
   };
 
+  const handlePageChange = (newPage: number) => {
+    setPage(newPage);
+    loadEmployees(newPage);
+  };
+
   useEffect(() => {
-    loadEmployees();
+    loadEmployees(page);
   }, []);
 
   if (loading) return <Spinner label="Loading employees..." />;
@@ -108,9 +118,30 @@ export function EmployeeList({ onEdit, onAdd }: EmployeeListProps) {
                   </div>
                 </TableCell>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+          ))}
+        </TableBody>
+      </Table>
+      </div>
+
+      {/* Pagination */}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '20px' }}>
+        <div>
+          Showing {employees.length} employees (Page {page})
+        </div>
+        <div style={{ display: 'flex', gap: '8px' }}>
+          <Button
+            disabled={page === 1}
+            onClick={() => handlePageChange(page - 1)}
+          >
+            Previous
+          </Button>
+          <Button
+            disabled={!hasMore}
+            onClick={() => handlePageChange(page + 1)}
+          >
+            Next
+          </Button>
+        </div>
       </div>
     </div>
   );
